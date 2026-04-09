@@ -364,9 +364,207 @@ Plugin marketplaces are registries you can subscribe to for bulk access to curat
 
 ## CLAUDE.md Patterns
 
+CLAUDE.md files give Claude Code persistent instructions for your project. They're loaded automatically into context at conversation start, so you don't need to repeat yourself every session.
+
+### Scoping Hierarchy
+
+| Level | Location | Scope |
+|-------|----------|-------|
+| Global | `~/.claude/CLAUDE.md` | All projects |
+| Project | `./CLAUDE.md` | Entire project |
+| Subfolder | `./src/CLAUDE.md` | Only when working in that directory |
+| Local | `./CLAUDE.local.md` | Same as project, but gitignored |
+
+All applicable files are loaded — more specific scopes add to (not replace) broader ones. Use `/init` to create a starter CLAUDE.md.
+
+### Practical Patterns
+
+**Behavior control:**
+```markdown
+## General
+- Execute commands immediately without asking for approval
+- Always test changes before marking complete
+- Keep responses concise and actionable
+```
+
+**Project structure:**
+```markdown
+## Project Structure
+- Source code in src/
+- Tests in tests/ mirroring src/ structure
+- Never create files in the project root
+```
+
+**Tech stack enforcement:**
+```markdown
+## Tech Stack
+- TypeScript with strict mode
+- React 19 with Server Components
+- Tailwind CSS v4
+- Vitest for testing
+```
+
+**Environment setup:**
+```markdown
+## Environment
+- Python venv at ./venv/ — create if missing, install requirements.txt before running
+- Use Node 22+ with pnpm
+```
+
+**Testing philosophy:**
+```markdown
+## Testing
+- Write tests first (TDD)
+- Never claim something works without running tests
+- If tests fail, fix and retest until passing
+```
+
 ## Settings & Permissions
 
+Claude Code settings are defined in JSON files at multiple levels, with higher-priority files overriding lower ones.
+
+### Settings Hierarchy
+
+| Priority | Location | Purpose |
+|----------|----------|---------|
+| Highest | `~/.claude/settings.managed.json` | Enterprise/admin-controlled |
+| High | `~/.claude/settings.json` | User global preferences |
+| Medium | `.claude/settings.local.json` | Project personal (gitignored) |
+| Low | `.claude/settings.json` | Project shared (committed) |
+
+### Permission Patterns
+
+Permissions control which tools Claude Code can use without prompting. You can allowlist safe operations and deny dangerous ones.
+
+```jsonc
+{
+  "permissions": {
+    "allow": [
+      "Read",                  // Allow all file reads
+      "Edit",                  // Allow all file edits
+      "Bash(git *)",          // Wildcard: any git command
+      "Bash(npm test)",       // Exact command match
+      "Bash(python *)"       // Any python command
+    ],
+    "deny": [
+      "Bash(rm -rf *)"       // Block dangerous commands
+    ]
+  }
+}
+```
+
+### Environment Variables
+
+Inject environment variables into Claude Code's shell sessions:
+
+```jsonc
+{
+  "env": {
+    "NODE_ENV": "development",
+    "GIT_TERMINAL_PROMPT": "0",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}
+```
+
+### Other Settings
+
+- **`outputStyle`** — Set to `"concise"` or `"normal"` to control response verbosity.
+- **Model selection** — Configure which Claude model to use.
+- **`includeCoAuthoredBy`** — Toggle the `Co-Authored-By` trailer on commits.
+- **`enabledPlugins`** — Array of plugin names to activate for the project.
+
 ## Hooks
+
+Hooks run custom scripts at specific points in Claude Code's execution. They're configured in your settings JSON files under the `"hooks"` key.
+
+### Hook Types
+
+| Hook | Trigger | Example Use |
+|------|---------|-------------|
+| `PreToolUse` | Before a tool runs | Block dangerous commands, validate inputs |
+| `PostToolUse` | After a tool completes | Auto-format files, run linters |
+| `Notification` | When Claude wants to notify | Route to Slack, email, desktop |
+| `Stop` | When Claude finishes a turn | Run QA checks, post summaries |
+
+### Configuration Format
+
+```jsonc
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/path/to/validator.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### Environment Variables Available to Hooks
+
+- **`CLAUDE_TOOL_NAME`** — tool being invoked
+- **`CLAUDE_TOOL_INPUT`** — JSON input parameters
+- **`CLAUDE_FILE_PATH`** — file path for file operations
+- **`CLAUDE_NOTIFICATION`** — notification message
+
+### PreToolUse Return Values
+
+- **Exit 0** — allow tool to proceed
+- **Exit 2** — block the tool (stdout = reason)
+- **JSON `{"decision": "block", "reason": "..."}`** — block with message
+- **JSON `{"decision": "approve"}`** — auto-approve (skip user confirmation)
+
+### Practical Examples
+
+**Auto-format on file write:**
+```jsonc
+"PostToolUse": [{
+  "matcher": "Write|Edit",
+  "hooks": [{
+    "type": "command",
+    "command": "prettier --write \"$CLAUDE_FILE_PATH\" 2>/dev/null; true"
+  }]
+}]
+```
+
+**Block dangerous commands:**
+```jsonc
+"PreToolUse": [{
+  "matcher": "Bash",
+  "hooks": [{
+    "type": "command",
+    "command": "echo $CLAUDE_TOOL_INPUT | grep -qE 'rm -rf|drop table|format c' && echo '{\"decision\":\"block\",\"reason\":\"Blocked dangerous command\"}' && exit 2 || exit 0"
+  }]
+}]
+```
+
+**Slack notification on completion:**
+```jsonc
+"Stop": [{
+  "hooks": [{
+    "type": "command",
+    "command": "curl -s -X POST -H 'Content-type: application/json' --data '{\"text\":\"Claude Code task completed\"}' $SLACK_WEBHOOK_URL"
+  }]
+}]
+```
+
+**Auto-lint before git commit:**
+```jsonc
+"PreToolUse": [{
+  "matcher": "Bash",
+  "hooks": [{
+    "type": "command",
+    "command": "echo $CLAUDE_TOOL_INPUT | grep -q 'git commit' && npm run lint || true"
+  }]
+}]
+```
 
 ## Slash Commands & Skills
 
