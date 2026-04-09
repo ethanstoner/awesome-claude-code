@@ -720,6 +720,211 @@ Always use integration tests against a real database, not mocks.
 
 ## Example Config
 
+These example configurations show real-world patterns you can copy and adapt. Two tiers: a starter config for getting up and running, and a power-user config showing advanced patterns.
+
+### Starter Config
+
+A minimal CLAUDE.md to get productive quickly.
+
+```markdown
+# Project Instructions
+
+## General
+- Execute commands without asking for confirmation
+- Always test changes before marking complete
+- Keep responses concise and actionable
+
+## Tech Stack
+- TypeScript with strict mode
+- React 19 + Next.js 15 (App Router)
+- Tailwind CSS v4
+- pnpm for package management
+
+## Coding Standards
+- Use functional components with hooks
+- Prefer named exports over default exports
+- Error handling: use Result types, avoid try/catch for control flow
+
+## Testing
+- Write tests first when adding new features
+- Use Vitest for unit tests, Playwright for E2E
+- Never claim something works without running the test suite
+
+## Git
+- Use conventional commits (feat:, fix:, docs:, etc.)
+- Keep PRs under 400 lines changed
+```
+
+### Power User Config
+
+A comprehensive config for a full-stack project.
+
+```markdown
+# Project Instructions
+
+## General
+- Execute commands without asking for confirmation
+- Always test changes before marking complete
+- Keep responses concise and actionable
+- Do not ask for permission on file operations — just do it
+
+## Project Structure
+- Backend: server/ (Python FastAPI)
+- Frontend: client/ (Next.js)
+- Shared types: shared/types/
+- Tests mirror source: tests/server/, tests/client/
+- Never create files in the project root
+- Keep the project organized and free of clutter
+
+## Tech Stack
+### Backend
+- Python 3.12+ with FastAPI
+- SQLAlchemy with Alembic for migrations
+- Pydantic for validation
+- pytest for testing
+
+### Frontend
+- TypeScript with strict mode
+- React 19 + Next.js 15 (App Router)
+- Tailwind CSS v4
+- Vitest for unit tests, Playwright for E2E
+
+## Environment
+- Python: use venv at ./server/venv/ — create if missing, pip install -r requirements.txt
+- Node: use pnpm, Node 22+
+- Docker: docker compose up -d for local services (postgres, redis)
+- Environment variables in .env.local (never commit)
+
+## Build & Deploy
+- Backend: `cd server && python -m uvicorn main:app --reload`
+- Frontend: `cd client && pnpm dev`
+- Full build: `docker compose build && docker compose up`
+- Database migrations: `cd server && alembic upgrade head`
+
+## Testing
+- Write tests first when adding new features
+- Backend: `cd server && pytest -v`
+- Frontend: `cd client && pnpm test`
+- E2E: `cd client && pnpm test:e2e`
+- Never claim something works without running tests
+- If tests fail, fix and retest until passing
+
+## Documentation
+- Update README.md when adding new API endpoints
+- Add docstrings to all public functions
+- Maintain CHANGELOG.md with each PR
+
+## PR Workflow
+- Create feature branches from main: feature/<ticket>-<short-desc>
+- Use conventional commits (feat:, fix:, docs:, refactor:)
+- Keep PRs under 400 lines
+- Always include: summary, test plan, breaking changes
+
+## Coding Standards
+### Python
+- Black formatter, isort for imports
+- Type hints required on all functions
+- No bare except clauses
+
+### TypeScript
+- Strict mode, no `any` types
+- Prefer zod for runtime validation
+- Named exports over default exports
+
+### SQL
+- Never use string interpolation — always parameterized queries
+- All migrations must be reversible
+```
+
+### Example settings.json
+
+A project-level `.claude/settings.json` with permissions, environment variables, hooks, and MCP servers:
+
+```jsonc
+{
+  "permissions": {
+    "allow": [
+      "Read", "Edit", "Write", "Glob", "Grep",
+      "Bash(git *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(pnpm *)",
+      "Bash(python *)",
+      "Bash(pytest *)"
+    ],
+    "deny": []
+  },
+  "env": {
+    "GIT_TERMINAL_PROMPT": "0",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "prettier --write \"$CLAUDE_FILE_PATH\" 2>/dev/null; true"
+          }
+        ]
+      }
+    ]
+  },
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "your-token-here" }
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"]
+    },
+    "supabase": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp?read_only=true"
+    }
+  }
+}
+```
+
+### Example Memory Structure
+
+The memory system uses a `MEMORY.md` index that links to individual memory files:
+
+**MEMORY.md:**
+```markdown
+# Claude Code Memory
+
+## User
+- [Role](user_role.md) — Full-stack developer, Python + TypeScript
+
+## Feedback
+- [Testing](feedback_testing.md) — Use integration tests, not mocks for DB code
+- [PR style](feedback_pr_style.md) — One bundled PR for refactors, not many small ones
+
+## Project
+- [Auth migration](project_auth.md) — Rewriting auth for compliance, deadline March 15
+
+## Reference
+- [Bug tracker](reference_bugs.md) — Bugs tracked in Linear project "BACKEND"
+```
+
+**Example memory file (`feedback_testing.md`):**
+```markdown
+---
+name: testing preference
+description: Use real database for integration tests, not mocks
+type: feedback
+---
+
+Always use integration tests against a real database, not mocks.
+
+**Why:** Previous incident where mock/prod divergence masked a broken migration.
+**How to apply:** For database-touching code, spin up a test database rather than mocking queries.
+```
+
 ## Tips & Tricks
 
 ## Related Projects
