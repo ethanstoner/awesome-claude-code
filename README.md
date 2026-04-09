@@ -927,8 +927,100 @@ Always use integration tests against a real database, not mocks.
 
 ## Tips & Tricks
 
+### Keyboard Shortcuts
+
+| Shortcut | Action |
+|----------|--------|
+| `Enter` | Send message |
+| `Shift+Enter` | New line (requires `/terminal-setup`) |
+| `Escape` | Cancel current generation |
+| `Ctrl+C` | Cancel or exit |
+| `Ctrl+D` | Exit Claude Code |
+| `Up Arrow` | Recall previous input |
+| `Tab` | Accept autocomplete |
+
+### Headless / Non-Interactive Mode
+
+```bash
+# One-shot query
+claude -p "explain this function"
+
+# With output format
+claude -p "list all API endpoints" --output-format json
+
+# In CI/CD pipelines
+claude -p "run tests and fix failures" --dangerously-skip-permissions
+```
+
+### Session Management
+
+```bash
+claude --resume       # Resume most recent session
+claude --continue     # Continue last session
+```
+
+### CLI Flags
+
+| Flag | Purpose |
+|------|---------|
+| `--model` | Choose model (e.g., `claude-sonnet-4-20250514`) |
+| `--verbose` | Show detailed logging |
+| `--output-format` | Output as `text`, `json`, or `stream-json` |
+| `--append-system-prompt` | Add custom system instructions |
+| `--dangerously-skip-permissions` | Skip all permission checks |
+
+### Model Selection Tips
+
+- **Opus** — Complex reasoning, architecture decisions, large refactors
+- **Sonnet** — Day-to-day coding, most tasks, best cost/quality balance
+- **Haiku** — Quick lookups, simple questions, cost-sensitive use
+
+### Cost Management
+
+- Use `/cost` to monitor spending during a session
+- `/compact` reduces context size → lower per-message cost
+- Use Sonnet for routine tasks, switch to Opus only for complex reasoning
+- One-shot mode (`-p`) is cheaper for simple queries
+
+### Environment Variables
+
+| Variable | Purpose |
+|----------|---------|
+| `ANTHROPIC_API_KEY` | Direct API key |
+| `CLAUDE_CODE_USE_BEDROCK` | Use AWS Bedrock |
+| `CLAUDE_CODE_USE_VERTEX` | Use Google Vertex AI |
+| `CLAUDE_CODE_MAX_OUTPUT_TOKENS` | Override max output |
+
+### When to Use Agents vs Direct Tools
+
+- Use the **Agent tool** for broad research, parallel tasks, or when you need multiple search rounds
+- Use **Grep/Glob/Read** directly for targeted lookups (specific file, class, or function)
+- Direct tools are faster; agents are more thorough
+
 ## Related Projects
+
+Other AI coding tools worth checking out.
+
+- **[Aider](https://github.com/paul-gauthier/aider)** — AI pair programming in your terminal
+- **[Continue](https://github.com/continuedev/continue)** — Open-source AI code assistant for IDEs
+- **[Cline](https://github.com/cline/cline)** — Autonomous coding agent for VS Code
+- **[Cursor](https://cursor.com)** — AI-first code editor
+- **[GitHub Copilot](https://github.com/features/copilot)** — AI pair programmer by GitHub
+- **[Windsurf](https://codeium.com/windsurf)** — Agentic IDE by Codeium
 
 ## Contributing
 
-Contributions are welcome! Please read the [contributing guidelines](CONTRIBUTING.md) before opening a pull request.
+Contributions welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a PR.
+
+- Add one entry per PR
+- Every entry must be publicly available and verified working
+- Follow the existing format for your category
+- Include a config snippet for MCP server entries
+
+---
+
+## License
+
+[MIT](LICENSE) © 2026 Ethan Stoner
+
+[Back to top](#awesome-claude-code)
