@@ -116,6 +116,252 @@ Plugin marketplaces are registries you can subscribe to for bulk access to curat
 
 ## MCP Servers
 
+[Model Context Protocol (MCP)](https://modelcontextprotocol.io) is an open protocol that lets Claude Code connect to external tools and data sources through standardized servers. Instead of building custom integrations, you add a server to your config and Claude gains new capabilities — databases, search, browser automation, cloud APIs, and more.
+
+```jsonc
+// Add to ~/.claude/settings.json or .claude/settings.json
+{
+  "mcpServers": {
+    "server-name": {
+      "command": "npx",
+      "args": ["-y", "package-name"],
+      "env": { "API_KEY": "your-key-here" }
+    }
+  }
+}
+```
+
+### Developer Tools
+
+- **[GitHub MCP](https://github.com/github/github-mcp-server)** — Issues, PRs, repos, code search, and actions.
+  ```jsonc
+  "github": {
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-github"],
+    "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "your-token" }
+  }
+  ```
+- **[Playwright MCP](https://github.com/microsoft/playwright-mcp)** — Browser automation and testing.
+  ```jsonc
+  "playwright": {
+    "command": "npx",
+    "args": ["-y", "@anthropic-ai/mcp-server-playwright"]
+  }
+  ```
+- **[Context7](https://github.com/upstash/context7)** — Up-to-date library docs to prevent hallucinations.
+  ```jsonc
+  "context7": {
+    "command": "npx",
+    "args": ["-y", "@upstash/context7-mcp"]
+  }
+  ```
+- **[Figma Context MCP](https://github.com/GLips/Figma-Context-MCP)** — Design-to-code from Figma files.
+  ```jsonc
+  "figma": {
+    "command": "npx",
+    "args": ["-y", "figma-developer-mcp", "--stdio"],
+    "env": { "FIGMA_API_KEY": "your-key" }
+  }
+  ```
+- **[Desktop Commander](https://github.com/wonderwhy-er/DesktopCommanderMCP)** — Terminal control, file search, diff-based editing.
+  ```jsonc
+  "desktop-commander": {
+    "command": "npx",
+    "args": ["-y", "@anthropic-ai/desktop-commander-mcp"]
+  }
+  ```
+- **[Git MCP](https://github.com/idosal/git-mcp)** — Converts any GitHub repo/docs into MCP context. Append `/mcp` to any GitHub URL.
+- **[MCP Language Server](https://github.com/isaacphi/mcp-language-server)** — LSP features (go-to-definition, references, diagnostics) for AI.
+- **[Magic MCP](https://github.com/21st-dev/magic-mcp)** — AI UI component generation inside your editor.
+  ```jsonc
+  "magic": {
+    "command": "npx",
+    "args": ["-y", "@21st-dev/magic-mcp"],
+    "env": { "TWENTY_FIRST_API_KEY": "your-key" }
+  }
+  ```
+- **[Sentry MCP](https://github.com/getsentry/sentry-mcp)** — Query errors, issues, and performance data from Sentry.
+  ```jsonc
+  "sentry": {
+    "command": "npx",
+    "args": ["-y", "@sentry/mcp-server"],
+    "env": { "SENTRY_AUTH_TOKEN": "your-token" }
+  }
+  ```
+- **[shadcn/ui MCP](https://github.com/Jpisnice/shadcn-ui-mcp-server)** — Component context for shadcn/ui.
+- **[Docker MCP](https://github.com/docker/docker-mcp)** — Container management from Claude.
+
+### Databases
+
+- **[Supabase MCP](https://github.com/supabase-community/supabase-mcp)** — Full Supabase management: queries, auth, storage.
+  ```jsonc
+  "supabase": {
+    "command": "npx",
+    "args": ["-y", "@supabase/mcp-server"],
+    "env": {
+      "SUPABASE_URL": "https://your-project.supabase.co",
+      "SUPABASE_SERVICE_ROLE_KEY": "your-key"
+    }
+  }
+  ```
+- **[Google DB Toolbox](https://github.com/googleapis/mcp-toolbox)** — Universal server for Postgres, MySQL, Spanner, AlloyDB.
+- **[DBHub](https://github.com/bytebase/dbhub)** — Zero-dependency multi-DB server (Postgres, MySQL, SQLite).
+  ```jsonc
+  "dbhub": {
+    "command": "npx",
+    "args": ["-y", "@bytebase/dbhub", "--dsn", "postgresql://user:pass@localhost:5432/db"]
+  }
+  ```
+- **[MongoDB MCP](https://github.com/mongodb-js/mongodb-mcp-server)** — MongoDB and Atlas queries, indexing, aggregation.
+  ```jsonc
+  "mongodb": {
+    "command": "npx",
+    "args": ["-y", "mongodb-mcp-server"],
+    "env": { "MONGODB_URI": "mongodb+srv://..." }
+  }
+  ```
+- **[Neon MCP](https://github.com/neondatabase/mcp-server-neon)** — Neon serverless Postgres management.
+  ```jsonc
+  "neon": {
+    "command": "npx",
+    "args": ["-y", "@neondatabase/mcp-server-neon"],
+    "env": { "NEON_API_KEY": "your-key" }
+  }
+  ```
+- **[Qdrant MCP](https://github.com/qdrant/mcp-server-qdrant)** — Vector DB operations for semantic search and RAG.
+
+### Search
+
+- **[Exa MCP](https://github.com/exa-labs/exa-mcp-server)** — Neural/keyword web search via Exa API.
+  ```jsonc
+  "exa": {
+    "command": "npx",
+    "args": ["-y", "exa-mcp-server"],
+    "env": { "EXA_API_KEY": "your-key" }
+  }
+  ```
+- **[Tavily MCP](https://github.com/tavily-ai/tavily-mcp)** — Real-time web search, extract, and crawl.
+  ```jsonc
+  "tavily": {
+    "command": "npx",
+    "args": ["-y", "@tavily/mcp-server"],
+    "env": { "TAVILY_API_KEY": "your-key" }
+  }
+  ```
+- **[Brave Search MCP](https://github.com/brave/brave-search-mcp-server)** — Web and local search via Brave API.
+  ```jsonc
+  "brave-search": {
+    "command": "npx",
+    "args": ["-y", "@anthropic-ai/mcp-server-brave-search"],
+    "env": { "BRAVE_API_KEY": "your-key" }
+  }
+  ```
+- **[DuckDuckGo MCP](https://github.com/nickclyde/duckduckgo-mcp-server)** — Free web search, no API key needed.
+  ```jsonc
+  "duckduckgo": {
+    "command": "npx",
+    "args": ["-y", "duckduckgo-mcp-server"]
+  }
+  ```
+- **[arXiv MCP](https://github.com/blazickjp/arxiv-mcp-server)** — Search and analyze academic papers.
+
+### Browser & Web
+
+- **[Firecrawl MCP](https://github.com/firecrawl/firecrawl-mcp-server)** — Web scraping and content extraction.
+  ```jsonc
+  "firecrawl": {
+    "command": "npx",
+    "args": ["-y", "firecrawl-mcp"],
+    "env": { "FIRECRAWL_API_KEY": "your-key" }
+  }
+  ```
+- **[Browserbase MCP](https://github.com/browserbase/mcp-server-browserbase)** — Cloud browser sessions for scraping and testing.
+  ```jsonc
+  "browserbase": {
+    "command": "npx",
+    "args": ["-y", "@browserbasehq/mcp-server-browserbase"],
+    "env": {
+      "BROWSERBASE_API_KEY": "your-key",
+      "BROWSERBASE_PROJECT_ID": "your-project-id"
+    }
+  }
+  ```
+- **[Apify MCP](https://github.com/apify/apify-mcp-server)** — Data extraction from 3,000+ web sources.
+
+### Productivity
+
+- **[Notion MCP](https://github.com/makenotion/notion-mcp-server)** — Read/write Notion pages and databases.
+  ```jsonc
+  "notion": {
+    "command": "npx",
+    "args": ["-y", "@notionhq/notion-mcp-server"],
+    "env": { "NOTION_API_KEY": "ntn_your-key" }
+  }
+  ```
+- **[Atlassian MCP](https://github.com/sooperset/mcp-atlassian)** — Confluence and Jira integration.
+- **[Slack MCP](https://github.com/korotovsky/slack-mcp-server)** — Slack channels, messages, threads.
+  ```jsonc
+  "slack": {
+    "command": "npx",
+    "args": ["-y", "@anthropic-ai/mcp-server-slack"],
+    "env": { "SLACK_BOT_TOKEN": "xoxb-your-token" }
+  }
+  ```
+- **[Linear MCP](https://github.com/jerhadf/linear-mcp-server)** — Linear project management.
+  ```jsonc
+  "linear": {
+    "command": "npx",
+    "args": ["-y", "linear-mcp-server"],
+    "env": { "LINEAR_API_KEY": "your-key" }
+  }
+  ```
+- **[Excel MCP](https://github.com/haris-musa/excel-mcp-server)** — Read/write Excel files.
+- **[Gmail MCP](https://github.com/GongRzhe/Gmail-MCP-Server)** — Send, read, and search Gmail.
+
+### Cloud & Infrastructure
+
+- **[AWS MCP](https://github.com/awslabs/mcp)** — Official AWS servers for S3, Lambda, CloudWatch, CDK.
+  ```jsonc
+  "aws": {
+    "command": "npx",
+    "args": ["-y", "@aws/mcp-server"],
+    "env": {
+      "AWS_ACCESS_KEY_ID": "your-key",
+      "AWS_SECRET_ACCESS_KEY": "your-secret",
+      "AWS_REGION": "us-east-1"
+    }
+  }
+  ```
+- **[Cloudflare MCP](https://github.com/cloudflare/mcp-server-cloudflare)** — Workers, KV, R2, D1 management.
+  ```jsonc
+  "cloudflare": {
+    "command": "npx",
+    "args": ["-y", "@cloudflare/mcp-server-cloudflare"],
+    "env": { "CLOUDFLARE_API_TOKEN": "your-token" }
+  }
+  ```
+- **[Terraform MCP](https://github.com/hashicorp/terraform-mcp-server)** — Terraform plan, apply, and registry docs.
+- **[Kubernetes MCP](https://github.com/containers/kubernetes-mcp-server)** — Cluster management and operations.
+
+### Automation & AI
+
+- **[n8n MCP](https://github.com/leonardsellem/n8n-mcp-server)** — Workflow automation management.
+  ```jsonc
+  "n8n": {
+    "command": "npx",
+    "args": ["-y", "n8n-mcp-server"],
+    "env": {
+      "N8N_BASE_URL": "https://your-n8n.example.com",
+      "N8N_API_KEY": "your-key"
+    }
+  }
+  ```
+- **[Windows MCP](https://github.com/CursorTouch/Windows-MCP)** — Computer-use on Windows: mouse, keyboard, screen capture.
+- **[PAL MCP](https://github.com/BeehiveInnovations/pal-mcp-server)** — Use Gemini/OpenAI/OpenRouter alongside Claude.
+- **[Ghidra MCP](https://github.com/LaurieWired/GhidraMCP)** — Reverse engineering via Ghidra.
+
+> **Tip:** You can combine multiple MCP servers — Claude Code will use them together. A common setup is GitHub + Context7 + a search server + your database of choice.
+
 ## CLAUDE.md Patterns
 
 ## Settings & Permissions
