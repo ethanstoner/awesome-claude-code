@@ -568,9 +568,155 @@ Hooks run custom scripts at specific points in Claude Code's execution. They're 
 
 ## Slash Commands & Skills
 
+### Built-in Commands
+
+| Command | Description |
+|---------|-------------|
+| `/help` | Show available commands |
+| `/clear` | Clear conversation and start fresh |
+| `/compact` | Condense context (accepts optional focus hint, e.g. `/compact focus on the API layer`) |
+| `/model` | Switch the active model |
+| `/cost` | Show token usage and estimated cost |
+| `/doctor` | Run diagnostic checks on installation |
+| `/init` | Create a CLAUDE.md file for current project |
+| `/login` | Switch Anthropic accounts |
+| `/logout` | Sign out |
+| `/permissions` | View and manage tool permissions |
+| `/terminal-setup` | Install shell integration (Shift+Enter for newlines) |
+| `/vim` | Toggle vim keybinding mode |
+| `/bug` | Report a bug to Anthropic |
+| `/status` | Show account and plan info |
+| `/review` | Request a code review |
+| `/config` | Open configuration |
+
+### Custom Skills
+
+Plugins can add custom slash commands that extend Claude Code's capabilities. For example, the `commit-commands` plugin adds `/commit` (smart commit message generation) and `/commit-push-pr` (commit, push, and open a PR in one step). The `superpowers` plugin adds skills for brainstorming, TDD, debugging, subagent-driven development, and more. Skills are invoked via the Skill tool internally or through slash command syntax in the chat — type `/` to see all available commands from your installed plugins.
+
 ## Workflows
 
+These workflow patterns show how power users combine Claude Code's features for common development tasks.
+
+### Test-Driven Development
+
+Structure your development around tests-first using Claude Code's execution capabilities.
+
+- Add TDD instructions to your CLAUDE.md: `"Write tests first, then implement. Never claim something works without running the test suite."`
+- Use the `superpowers` plugin's TDD skill for a structured test-first workflow
+- Claude writes the failing test, runs it to confirm failure, implements minimal code to pass, runs again, then commits
+- Enforced via CLAUDE.md so the pattern persists across every session without reminding
+
+### PR Workflow
+
+Streamline the branch-to-PR cycle with plugins and natural language.
+
+- Create a feature branch from main: `"Create a branch for the new search endpoint"`
+- Use the `commit-commands` plugin: `/commit` generates a conventional commit message from the diff
+- `/commit-push-pr` commits, pushes, and opens a PR in one command
+- PR template is auto-filled with a summary of changes, files modified, and test results
+- Request a code review via the `code-review` plugin, which spins up 5 parallel reviewer agents (compliance, bugs, performance, style, security)
+
+### Multi-Agent Development
+
+Use git worktrees to run multiple Claude Code agents in parallel on different parts of a feature.
+
+- Each subagent works in its own git worktree — fully isolated, no merge conflicts
+- A controller agent coordinates tasks, assigns work, and reviews results between worktrees
+- Great for large features with independent components (e.g., API + frontend + tests in parallel)
+- The `superpowers` plugin's subagent-driven-development skill automates the worktree setup and coordination
+- When all agents finish, merge worktrees back to the main branch
+
+### QA Automation
+
+Wire up hooks so quality checks run automatically, not manually.
+
+- Configure `PostToolUse` hooks to auto-run linters/formatters after every file edit
+- Configure `Stop` hooks to run the test suite when Claude finishes a turn
+- Combine with CLAUDE.md instructions: `"Always test before marking complete. If tests fail, fix and retest."`
+- Use Playwright MCP for visual verification of UI changes — extract screenshots and compare against expectations
+
+### Systematic Debugging
+
+Follow a structured diagnosis process instead of guessing at fixes.
+
+- Use the `superpowers` plugin's debugging skill for a guided diagnosis workflow
+- Process: reproduce the bug, form hypotheses, verify each one, apply the fix, run tests to confirm
+- Never guess at fixes — verify the root cause before changing code
+- Combine with Sentry MCP to pull real error data, stack traces, and frequency directly into context
+
 ## Memory System
+
+Claude Code has an auto-memory system that persists information across conversations. When Claude learns something important — your preferences, environment quirks, project context — it saves it to memory files that are loaded at the start of future sessions.
+
+### Memory Locations
+
+| Scope | Location |
+|-------|----------|
+| Global | `~/.claude/projects/<project-hash>/memory/MEMORY.md` |
+| Per-project | Same path, scoped to the project directory |
+
+### Memory Types
+
+| Type | Purpose | Example |
+|------|---------|---------|
+| `user` | Your role, preferences, expertise | "Senior backend engineer, prefers Go" |
+| `feedback` | Corrections and confirmed approaches | "Don't mock the database in integration tests" |
+| `project` | Ongoing work, goals, deadlines | "Auth rewrite driven by compliance requirements" |
+| `reference` | Pointers to external resources | "Pipeline bugs tracked in Linear project INGEST" |
+
+### What to Store
+
+**Good candidates for memory:**
+- User preferences and workflow style
+- Environment quirks (e.g., "Python 3.12 at non-standard path", "WSL git bash needs full Windows paths")
+- Workflow corrections ("always use integration tests, not mocks")
+- External resource locations (bug trackers, documentation, deploy targets)
+- Project goals and context that don't belong in CLAUDE.md
+
+**Don't store these — they're already accessible:**
+- Code patterns (Claude derives these from the codebase directly)
+- Git history (use `git log`)
+- Debugging solutions (the fix is in the code)
+- Anything already in CLAUDE.md (it's loaded automatically)
+
+### Example MEMORY.md Index
+
+The main `MEMORY.md` file serves as an index linking to individual memory entries:
+
+```markdown
+# Claude Code Memory
+
+## User
+- [Timezone](user_timezone.md) — PST timezone
+- [Role](user_role.md) — Senior backend engineer, 10 years Go experience
+
+## Feedback
+- [Testing preference](feedback_testing.md) — Always use integration tests, not mocks
+- [PR style](feedback_pr_style.md) — Prefers one bundled PR over many small ones for refactors
+
+## Project
+- [Auth rewrite](project_auth_rewrite.md) — Driven by legal compliance, not tech debt
+
+## Reference
+- [Bug tracker](reference_bugs.md) — Pipeline bugs in Linear project "INGEST"
+```
+
+### Individual Memory File Format
+
+Each linked file follows a frontmatter + content pattern:
+
+```markdown
+---
+name: testing preference
+description: User prefers integration tests over mocks
+type: feedback
+---
+
+Always use integration tests against a real database, not mocks.
+
+**Why:** Prior incident where mock/prod divergence masked a broken migration.
+**How to apply:** When writing tests for database-touching code, always spin up a test DB.
+```
 
 ## Example Config
 
