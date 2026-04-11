@@ -111,6 +111,7 @@ Plugin marketplaces are registries you can subscribe to for bulk access to curat
 - **[trailofbits/skills](https://github.com/trailofbits/skills)** — 38 security-focused skills from Trail of Bits.
 - **[alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)** — 220+ skills for engineering, marketing, product, and compliance.
 - **[levnikolaevich/claude-code-skills](https://github.com/levnikolaevich/claude-code-skills)** — Agile pipeline, multi-model review, and MCP server skills.
+- **[nowork-studio/toprank](https://github.com/nowork-studio/toprank)** — Open-source Claude Code plugin for SEO, SEM, Google Ads, content writing, and CMS workflows.
 
 > The plugin ecosystem is growing rapidly. Run `/plugin` in Claude Code to browse available plugins interactively.
 
