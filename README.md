@@ -360,6 +360,7 @@ Plugin marketplaces are registries you can subscribe to for bulk access to curat
 - **[PAL MCP](https://github.com/BeehiveInnovations/pal-mcp-server)** — Use Gemini/OpenAI/OpenRouter alongside Claude.
 - **[Ghidra MCP](https://github.com/LaurieWired/GhidraMCP)** — Reverse engineering via Ghidra.
 
+- **[TWZRD Agent Intel](https://intel.twzrd.xyz)** — Trust scoring for Solana AI agents. Verify wallet identity before x402 micropayments. `{"mcpServers":{"twzrd-agent-intel":{"url":"https://intel.twzrd.xyz/mcp"}}}`
 > **Tip:** You can combine multiple MCP servers — Claude Code will use them together. A common setup is GitHub + Context7 + a search server + your database of choice.
 
 ## CLAUDE.md Patterns
