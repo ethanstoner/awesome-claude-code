@@ -287,6 +287,13 @@ Plugin marketplaces are registries you can subscribe to for bulk access to curat
   }
   ```
 - **[Apify MCP](https://github.com/apify/apify-mcp-server)** — Data extraction from 3,000+ web sources.
+- **[Xquik MCP](https://github.com/Xquik-dev/x-twitter-scraper)** - OAuth 2.1 remote for 118 X data operations through 2 discovery and execution tools.
+  ```jsonc
+  "xquik": {
+    "type": "http",
+    "url": "https://xquik.com/mcp"
+  }
+  ```
 
 ### Productivity
 
