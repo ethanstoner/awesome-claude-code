@@ -1,3 +1,5 @@
+# Pull Request
+
 ## What this adds
 
 <!-- Briefly describe the entry you're adding or changing. -->
@@ -8,6 +10,7 @@
 
 - [ ] Plugin
 - [ ] MCP Server
+- [ ] Skill
 - [ ] Tip / Trick
 - [ ] CLAUDE.md Pattern
 - [ ] Other: <!-- specify -->
