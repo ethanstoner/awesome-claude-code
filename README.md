@@ -264,6 +264,12 @@ Plugin marketplaces are registries you can subscribe to for bulk access to curat
   }
   ```
 - **[arXiv MCP](https://github.com/blazickjp/arxiv-mcp-server)** — Search and analyze academic papers.
+- **[Statsnet MCP](https://github.com/usenetstate/statsnet-mcp)** — Background check any company in the world: registration, executives, courts and finances.
+  ```jsonc
+  "statsnet": {
+    "url": "https://statsnet.co/mcp"
+  }
+  ```
 
 ### Browser & Web
 
