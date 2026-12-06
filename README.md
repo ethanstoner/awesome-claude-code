@@ -101,6 +101,7 @@ Install any with `/plugin install <name>@claude-plugins-official`.
 - **[dev-browser](https://github.com/SawyerHood/dev-browser)** — Lightweight Chrome control using your existing logged-in browser sessions.
 - **[Trail of Bits Security Skills](https://github.com/trailofbits/skills)** — 38 security-focused plugins for auditing, testing, and vulnerability analysis.
 - **[agent-peer-review](https://github.com/jcputney/agent-peer-review)** — Peer reviews between Claude and Codex with escalation.
+- **[Poptin - Email Marketing & Pop Ups](https://github.com/Poptin-LTD/Poptin-MCP/tree/main/plugins/claude)** — Claude Code plugin for drafting Poptin email campaigns, building segments, and reviewing signup popup performance through OAuth.
 
 ### Plugin Marketplaces
 
