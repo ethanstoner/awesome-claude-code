@@ -318,6 +318,14 @@ Plugin marketplaces are registries you can subscribe to for bulk access to curat
 - **[Excel MCP](https://github.com/haris-musa/excel-mcp-server)** — Read/write Excel files.
 - **[Gmail MCP](https://github.com/GongRzhe/Gmail-MCP-Server)** — Send, read, and search Gmail.
 
+- **[FairValid MCP](https://fairvalid.com/help/mcp)** — Hosted email verification and FairMatch lead search, using OAuth or an API key with shared free/paid workspace credits.
+  ```jsonc
+  "fairvalid": {
+    "type": "http",
+    "url": "https://mcp.fairvalid.com/mcp"
+  }
+  ```
+
 ### Cloud & Infrastructure
 
 - **[AWS MCP](https://github.com/awslabs/mcp)** — Official AWS servers for S3, Lambda, CloudWatch, CDK.
